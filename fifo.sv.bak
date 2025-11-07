@@ -1,0 +1,15 @@
+module fifo #(parameter dw=8, aw=4) (clk, reset, rd, wr, empty, full, w_data, r_data);
+
+	input logic clk, reset, rd, wr;
+	output logic empty, full;
+	input logic [dw-1:0] w_data;
+	output logic [dw-1:0] r_data;
+	
+	logic [aw-1:0] w_addr, r_addr;
+	logic w_en;
+	
+	assign w_en = wr & (~full | rd);
+	
+	fifo_ctrl #(aw) control (.*);
+	reg_file #(dw, aw) registers (.*);
+endmodule // fifo
