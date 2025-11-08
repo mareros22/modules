@@ -1,18 +1,18 @@
-module mux_2_1(a, b, s, c)
+module mux_2_1(a, b, s, c);
 	input logic a, b, s;
 	output logic c;
 	
 	logic as, bs, ns;
 	 
 	not (ns, s);
-	and (as, a, s);
-	and (bs, b, ns);
+	and (as, a, ns);
+	and (bs, b, s);
 	
 	or(c, as, bs);
 
 endmodule // mux_2_1
 
-module mux_2 #(parameter n) (a, b, s, c)
+module mux_2 #(parameter n) (a, b, s, c);
 	input logic [n-1:0] a, b;
 	input logic s;
 	output logic [n-1:0] c;
@@ -26,7 +26,7 @@ module mux_2 #(parameter n) (a, b, s, c)
 	endgenerate
 endmodule // mux_2
 
-module mux_4_1(a, b, c, d, s, e)
+module mux_4_1(a, b, c, d, s, e);
 	input logic a, b, c, d;
 	input logic [1:0] s;
 	output logic e;
@@ -39,7 +39,7 @@ module mux_4_1(a, b, c, d, s, e)
 	mux_2_1 m2(.a(sel0), .b(sel1), .s(s[1]), .c(e));
 endmodule // mux_4_1
 
-module mux_4 #(parameter n) (a, b, c, d, s, e)
+module mux_4 #(parameter n) (a, b, c, d, s, e);
 	input logic [n-1:0] a, b, c, d;
 	input logic [1:0] s;
 	output logic [n-1:0] e;
@@ -53,19 +53,19 @@ module mux_4 #(parameter n) (a, b, c, d, s, e)
 	endgenerate
 endmodule // mux_4
 
-module mux_8_1(a, b, c, d, e, f, g, h, s, o)
+module mux_8_1(a, b, c, d, e, f, g, h, s, o);
 	input logic a, b, c, d, e, f, g, h;
 	input logic [2:0] s;
 	output logic o;
 	
 	logic sel0, sel2;
 	
-	mux_4_1 m0(.a(a), .b(b), .c(c), .d(d), .s(s[1:0), .e(sel0));
+	mux_4_1 m0(.a(a), .b(b), .c(c), .d(d), .s(s[1:0]), .e(sel0));
 	mux_4_1 m1(.a(e), .b(f), .c(g), .d(h), .s(s[1:0]), .e(sel1));
 	mux_2_1 m2(.a(sel0), .b(sel1), .s(s[2]), .c(o));
 endmodule // mux_8_1
 
-module mux_8 #(parameter n) (a, b, c, d, e, f, g, h, s, o)
+module mux_8 #(parameter n) (a, b, c, d, e, f, g, h, s, o);
 	input logic [n-1:0] a, b, c, d, e, f, g, h;
 	input logic [2:0]s;
 	output logic [n-1:0] o;
@@ -79,7 +79,7 @@ module mux_8 #(parameter n) (a, b, c, d, e, f, g, h, s, o)
 	endgenerate
 endmodule // mux_8
 
-module demux_2_1 (a, s, b, c)
+module demux_2_1 (a, s, b, c);
 	input logic a, s;
 	output logic b, c;
 	logic ns;
@@ -89,7 +89,7 @@ module demux_2_1 (a, s, b, c)
 	and(c, a, s);
 endmodule // demux_2_1
 
-module demux_2 #(parameter n) (a, s, b, c)
+module demux_2 #(parameter n) (a, s, b, c);
 	input logic [n-1:0] a;
 	input logic s;
 	output logic [n-1:0] b, c;

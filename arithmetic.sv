@@ -1,4 +1,4 @@
-module full_adder_1(a, b, cin, s, cout)
+module full_adder_1(a, b, cin, s, cout);
 	input logic a, b, cin;
 	output logic s, cout;
 	
@@ -8,11 +8,11 @@ module full_adder_1(a, b, cin, s, cout)
 	xor (xabc, xab, cin);
 	and(ab, a, b);
 	and(abc, xab, c);
-	or(abc, ab, cout);
+	or(cout, ab, abc);
 	
 endmodule // full_adder_1
 
-module full_adder #(n = 8)(a, b, cin, s, cout)
+module full_adder #(n = 8)(a, b, cin, s, cout);
 	input logic [n-1:0] a, b;
 	input logic cin;
 	output logic [n-1:0] s;
@@ -29,7 +29,7 @@ module full_adder #(n = 8)(a, b, cin, s, cout)
 	assign cout = carries[n-1];
 endmodule // full_adder 
 
-module full_adder_subtracter #(n=8)(a, b, op, s, cout)
+module full_adder_subtracter #(n=8)(a, b, op, s, cout);
 	// perform addition with op=0, subtraction with op=1
 	input logic [n-1:0] a, b;
 	input logic op;
@@ -40,10 +40,10 @@ module full_adder_subtracter #(n=8)(a, b, op, s, cout)
 	
 	xor(xb, b, op);
 	
-	full_adder (.n(n)) adder (.a(a), .b(xb), .cin(op), .s(s), .cout(cout));
+	full_adder #(.n(n)) adder (.a(a), .b(xb), .cin(op), .s(s), .cout(cout));
 endmodule // full_adder_subtracter
 
-module alu #(n=8)(a, b, op, s)
+module alu #(n=8)(a, b, op, s);
 	/*op codes:
 		000 : a
 		001 : b
@@ -65,7 +65,7 @@ module alu #(n=8)(a, b, op, s)
 	
 	and (and_,a, b);
 	or (or_, a, b);
-	full_adder #(.n(n)) (.a(a), .b(b), .cin(op[0]), .s(fa), .cout(co));
+	full_adder #(.n(n)) add (.a(a), .b(b), .cin(op[0]), .s(fa), .cout(co));
 	
 	mux_8 #(.n(8)) mux (.a(a), .b(b), .c(na), .d(nb), .e(and_), .f(or_), .g(fa), .h(fa), .s(op), .o(s));
 	

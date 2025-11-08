@@ -1,0 +1,6 @@
+module calc_seg7s (hex, leds) begin
+	input logic [3:0] hex;
+	output logic [6:0] leds;
+
+
+end

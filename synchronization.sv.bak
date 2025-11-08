@@ -1,0 +1,11 @@
+module synch(clk, d, q)
+	input logic clk, d;
+	output logic q;
+	logic mid;
+	
+	always_ff @(posedge clk) begin
+		mid <= d;
+		q <= mid;
+	end
+
+endmodule // synch

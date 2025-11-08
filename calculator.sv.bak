@@ -1,0 +1,22 @@
+module calculator ();
+
+	input logic start, accept, reset; // ext inputs
+	input logic [7:0] sw;
+	logic [2:0] enum {idle, a_input, b_input, op_input, calculate, done) ps, ns;
+	logic [7:0] a, b, current;
+	logic [2:0] op;
+	always_comb begin
+		case (ps)
+			idle : ns <= start ? a_input : idle;
+			a_input : ns <= accept ? b_input : a_input;
+			b_input : ns <= accept ? op_input : b_input;
+			op_input : ns <= accept ? calculate : op_input;
+			calculate : ns <= calc_done ? done : calculate;
+			done : ns <= reset ? idle : done;
+		endcase
+	end
+	
+	always_ff @(posedge clk) begin
+		
+	end
+endmodule // calculator
